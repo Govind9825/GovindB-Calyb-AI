@@ -1,0 +1,95 @@
+# ============================================================
+# Research Knowledge Engine Configuration
+# ============================================================
+# All values can be overridden via environment variables.
+# See backend/src/rke/config.py for the Pydantic model.
+# ============================================================
+
+# ── Project ──────────────────────────────────────────────────
+project:
+  name: "Research Knowledge Engine"
+  version: "0.1.0"
+  environment: "development"   # development | production
+
+# ── Paths ────────────────────────────────────────────────────
+paths:
+  data_dir: "data"
+  papers_dir: "data/papers"
+  extractions_dir: "data/extractions"
+  cache_dir: "data/cache"
+  knowledge_dir: "knowledge"
+  logs_dir: "logs"
+
+# ── LLM (Claude Sonnet 4) ────────────────────────────────────
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-5"
+  max_tokens: 8192
+  temperature: 0.0           # Deterministic extraction
+  max_retries: 3
+  retry_delay_seconds: 2.0
+  # API key must be set via ANTHROPIC_API_KEY environment variable
+
+# ── Embeddings ───────────────────────────────────────────────
+embeddings:
+  model_name: "BAAI/bge-base-en-v1.5"
+  device: "cpu"              # cpu | cuda | mps
+  batch_size: 32
+  normalize: true            # L2 normalize for cosine similarity
+
+# ── FAISS Index ───────────────────────────────────────────────
+faiss:
+  index_type: "Flat"         # Flat (exact) | IVF (approximate)
+  metric: "cosine"           # cosine | l2
+  index_path: "data/embeddings/entity_index.faiss"
+  id_map_path: "data/embeddings/entity_id_map.json"
+
+# ── Graph Construction ────────────────────────────────────────
+graph:
+  persistence_path: "knowledge/graph.pkl"
+  min_confidence_threshold: 0.5
+  max_traversal_depth: 5
+  default_relationship_confidence: 0.8
+
+# ── Normalization ─────────────────────────────────────────────
+normalization:
+  similarity_threshold: 0.85    # Embedding cosine sim for alias detection
+  fuzzy_threshold: 0.90         # String similarity threshold
+  enable_embedding_matching: true
+
+# ── Reasoning Engine ─────────────────────────────────────────
+reasoning:
+  max_results: 10
+  max_traversal_hops: 4
+  confidence_decay_per_hop: 0.1
+  min_evidence_count: 1
+  use_llm_formatting: false
+
+# ── Paper Fetching ────────────────────────────────────────────
+paper_fetcher:
+  source: "arxiv"
+  default_categories:
+    - "cs.CL"   # Computation and Language
+    - "cs.LG"   # Machine Learning
+    - "cs.AI"   # Artificial Intelligence
+    - "stat.ML" # Statistics ML
+  max_papers_per_fetch: 20
+  download_timeout_seconds: 30
+
+# ── FastAPI ───────────────────────────────────────────────────
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  cors_origins:
+    - "http://localhost:5173"  # Vite dev server
+    - "http://localhost:3000"
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  level: "INFO"           # DEBUG | INFO | WARNING | ERROR
+  format: "rich"          # rich | json
+  log_to_file: true
+  log_file: "logs/rke.log"
+  max_bytes: 10485760     # 10 MB
+  backup_count: 5

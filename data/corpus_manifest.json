@@ -1,0 +1,248 @@
+[
+  {
+    "id": "2210.03629",
+    "title": "ReAct_Synergizing_Reasoning_and_Acting",
+    "category": "foundations",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2302.04761",
+    "title": "Toolformer_Language_Models_Can_Teach_Themselves",
+    "category": "foundations",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2205.00445",
+    "title": "MRKL_Systems",
+    "category": "foundations",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2210.06726",
+    "title": "Measuring_and_Narrowing_Compositional_Gap",
+    "category": "foundations",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2303.09014",
+    "title": "ART_Automatic_Multistep_Reasoning_and_Tool_Use",
+    "category": "foundations",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2303.17580",
+    "title": "HuggingGPT",
+    "category": "foundations",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.10601",
+    "title": "Tree_of_Thoughts",
+    "category": "planning",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2308.09687",
+    "title": "Graph_of_Thoughts",
+    "category": "planning",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.04091",
+    "title": "Plan_and_Solve_Prompting",
+    "category": "planning",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.18323",
+    "title": "ReWOO_Decoupling_Reasoning_from_Observations",
+    "category": "planning",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.14992",
+    "title": "RAP_Reasoning_via_Planning",
+    "category": "planning",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2303.17651",
+    "title": "Self_Refine_Iterative_Refinement",
+    "category": "reflection",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2303.11366",
+    "title": "Reflexion",
+    "category": "reflection",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2310.04406",
+    "title": "Language_Agent_Tree_Search",
+    "category": "reflection",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.11738",
+    "title": "CRITIC",
+    "category": "reflection",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2310.08560",
+    "title": "MemGPT",
+    "category": "memory",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2304.03442",
+    "title": "Generative_Agents",
+    "category": "memory",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2309.02427",
+    "title": "Cognitive_Architectures_for_Language_Agents",
+    "category": "memory",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.14322",
+    "title": "RET_LLM",
+    "category": "memory",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2305.10250",
+    "title": "MemoryBank",
+    "category": "memory",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2308.08155",
+    "title": "AutoGen",
+    "category": "multi_agent",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2308.00352",
+    "title": "MetaGPT",
+    "category": "multi_agent",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2303.17760",
+    "title": "CAMEL",
+    "category": "multi_agent",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2307.07924",
+    "title": "ChatDev",
+    "category": "multi_agent",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2308.10848",
+    "title": "AgentVerse",
+    "category": "multi_agent",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2310.02170",
+    "title": "DyLAN",
+    "category": "multi_agent",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2405.15793",
+    "title": "SWE_agent",
+    "category": "coding_agents",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2407.16741",
+    "title": "OpenHands",
+    "category": "coding_agents",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2402.01030",
+    "title": "CodeAct",
+    "category": "coding_agents",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2407.01489",
+    "title": "Agentless",
+    "category": "coding_agents",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2303.12570",
+    "title": "RepoCoder",
+    "category": "coding_agents",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2402.11550",
+    "title": "LongAgent",
+    "category": "long_context",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2401.01335",
+    "title": "Self_Play_Fine_Tuning",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2308.03688",
+    "title": "AgentBench",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2310.06770",
+    "title": "SWE_bench",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2311.12983",
+    "title": "GAIA",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2307.16789",
+    "title": "ToolBench",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2307.13854",
+    "title": "WebArena",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2404.07972",
+    "title": "OSWorld",
+    "category": "benchmarks",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2309.07864",
+    "title": "Rise_and_Potential_of_LLM_Agents",
+    "category": "surveys",
+    "status": "Downloaded"
+  },
+  {
+    "id": "2308.11432",
+    "title": "Survey_LLM_Autonomous_Agents",
+    "category": "surveys",
+    "status": "Downloaded"
+  }
+]

@@ -1,0 +1,333 @@
+{
+  "entity_types": [
+    "Paper",
+    "Author",
+    "Venue",
+    "Agent",
+    "Tool",
+    "Memory",
+    "Environment",
+    "Benchmark",
+    "PlanningStrategy",
+    "Method",
+    "Technique",
+    "Dataset",
+    "Metric",
+    "Evaluation",
+    "Finding",
+    "Contribution",
+    "Limitation",
+    "ResearchGap",
+    "FutureWork",
+    "ResearchProblem",
+    "ResearchArea",
+    "Keyword"
+  ],
+  "relationship_types": [
+    "PROPOSES",
+    "ADDRESSES",
+    "CONTAINS_FINDING",
+    "CLAIMS_CONTRIBUTION",
+    "IDENTIFIES_LIMITATION",
+    "IDENTIFIES_GAP",
+    "SUGGESTS",
+    "AUTHORED_BY",
+    "PUBLISHED_IN",
+    "CITES",
+    "BELONGS_TO",
+    "IMPLEMENTS",
+    "USES_TOOL",
+    "HAS_MEMORY",
+    "OPERATES_IN",
+    "USES",
+    "BUILDS_ON",
+    "OUTPERFORMS",
+    "EVALUATED_ON",
+    "MEASURED_BY",
+    "REPORTS",
+    "ACHIEVES",
+    "PART_OF"
+  ],
+  "valid_relations": [
+    {
+      "source": "Agent",
+      "relationship": "IMPLEMENTS",
+      "target": "PlanningStrategy"
+    },
+    {
+      "source": "Agent",
+      "relationship": "IMPLEMENTS",
+      "target": "Method"
+    },
+    {
+      "source": "Memory",
+      "relationship": "USES",
+      "target": "Technique"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PUBLISHED_IN",
+      "target": "Venue"
+    },
+    {
+      "source": "Dataset",
+      "relationship": "PART_OF",
+      "target": "Benchmark"
+    },
+    {
+      "source": "Paper",
+      "relationship": "AUTHORED_BY",
+      "target": "Author"
+    },
+    {
+      "source": "Agent",
+      "relationship": "BUILDS_ON",
+      "target": "Method"
+    },
+    {
+      "source": "PlanningStrategy",
+      "relationship": "BUILDS_ON",
+      "target": "PlanningStrategy"
+    },
+    {
+      "source": "Paper",
+      "relationship": "ADDRESSES",
+      "target": "ResearchProblem"
+    },
+    {
+      "source": "Paper",
+      "relationship": "IDENTIFIES_LIMITATION",
+      "target": "Limitation"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Environment"
+    },
+    {
+      "source": "Method",
+      "relationship": "EVALUATED_ON",
+      "target": "Dataset"
+    },
+    {
+      "source": "Method",
+      "relationship": "OUTPERFORMS",
+      "target": "Agent"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "PlanningStrategy"
+    },
+    {
+      "source": "Agent",
+      "relationship": "USES_TOOL",
+      "target": "Tool"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Method"
+    },
+    {
+      "source": "Tool",
+      "relationship": "USES",
+      "target": "Technique"
+    },
+    {
+      "source": "Author",
+      "relationship": "PUBLISHED_IN",
+      "target": "Venue"
+    },
+    {
+      "source": "Paper",
+      "relationship": "BELONGS_TO",
+      "target": "ResearchArea"
+    },
+    {
+      "source": "Method",
+      "relationship": "EVALUATED_ON",
+      "target": "Benchmark"
+    },
+    {
+      "source": "Agent",
+      "relationship": "OPERATES_IN",
+      "target": "Environment"
+    },
+    {
+      "source": "Paper",
+      "relationship": "CONTAINS_FINDING",
+      "target": "Finding"
+    },
+    {
+      "source": "Method",
+      "relationship": "OUTPERFORMS",
+      "target": "Method"
+    },
+    {
+      "source": "Benchmark",
+      "relationship": "MEASURED_BY",
+      "target": "Metric"
+    },
+    {
+      "source": "Agent",
+      "relationship": "ADDRESSES",
+      "target": "ResearchProblem"
+    },
+    {
+      "source": "Agent",
+      "relationship": "USES",
+      "target": "Technique"
+    },
+    {
+      "source": "Method",
+      "relationship": "ACHIEVES",
+      "target": "Evaluation"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Dataset"
+    },
+    {
+      "source": "Paper",
+      "relationship": "CITES",
+      "target": "Paper"
+    },
+    {
+      "source": "PlanningStrategy",
+      "relationship": "USES",
+      "target": "Technique"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Tool"
+    },
+    {
+      "source": "Evaluation",
+      "relationship": "REPORTS",
+      "target": "Agent"
+    },
+    {
+      "source": "Method",
+      "relationship": "BUILDS_ON",
+      "target": "Method"
+    },
+    {
+      "source": "Agent",
+      "relationship": "EVALUATED_ON",
+      "target": "Dataset"
+    },
+    {
+      "source": "Agent",
+      "relationship": "BELONGS_TO",
+      "target": "ResearchArea"
+    },
+    {
+      "source": "Evaluation",
+      "relationship": "EVALUATED_ON",
+      "target": "Dataset"
+    },
+    {
+      "source": "Agent",
+      "relationship": "OUTPERFORMS",
+      "target": "Agent"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Memory"
+    },
+    {
+      "source": "Agent",
+      "relationship": "HAS_MEMORY",
+      "target": "Memory"
+    },
+    {
+      "source": "Agent",
+      "relationship": "ACHIEVES",
+      "target": "Evaluation"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Technique"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Benchmark"
+    },
+    {
+      "source": "Agent",
+      "relationship": "BUILDS_ON",
+      "target": "Agent"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Metric"
+    },
+    {
+      "source": "Agent",
+      "relationship": "EVALUATED_ON",
+      "target": "Benchmark"
+    },
+    {
+      "source": "Agent",
+      "relationship": "USES",
+      "target": "Method"
+    },
+    {
+      "source": "Evaluation",
+      "relationship": "EVALUATED_ON",
+      "target": "Benchmark"
+    },
+    {
+      "source": "Paper",
+      "relationship": "SUGGESTS",
+      "target": "FutureWork"
+    },
+    {
+      "source": "Evaluation",
+      "relationship": "REPORTS",
+      "target": "Method"
+    },
+    {
+      "source": "Paper",
+      "relationship": "CLAIMS_CONTRIBUTION",
+      "target": "Contribution"
+    },
+    {
+      "source": "Paper",
+      "relationship": "IDENTIFIES_GAP",
+      "target": "ResearchGap"
+    },
+    {
+      "source": "Method",
+      "relationship": "USES",
+      "target": "Technique"
+    },
+    {
+      "source": "Paper",
+      "relationship": "PROPOSES",
+      "target": "Agent"
+    },
+    {
+      "source": "Method",
+      "relationship": "ADDRESSES",
+      "target": "ResearchProblem"
+    },
+    {
+      "source": "Evaluation",
+      "relationship": "MEASURED_BY",
+      "target": "Metric"
+    },
+    {
+      "source": "Agent",
+      "relationship": "OUTPERFORMS",
+      "target": "Method"
+    }
+  ]
+}

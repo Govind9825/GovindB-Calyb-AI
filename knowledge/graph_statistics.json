@@ -1,0 +1,26 @@
+{
+  "node_count": 1500,
+  "edge_count": 2519,
+  "density": 0.0011203024238381142,
+  "entity_type_distribution": {
+    "Agent": 119,
+    "Tool": 56,
+    "Environment": 38,
+    "Benchmark": 74,
+    "PlanningStrategy": 50,
+    "Method": 89,
+    "Technique": 109,
+    "Dataset": 71,
+    "Metric": 65,
+    "ResearchProblem": 138,
+    "ResearchArea": 101,
+    "Paper": 45,
+    "Finding": 45,
+    "Contribution": 42,
+    "Limitation": 45,
+    "ResearchGap": 41,
+    "FutureWork": 44,
+    "Memory": 31,
+    "Evaluation": 297
+  }
+}

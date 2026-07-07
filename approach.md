@@ -70,15 +70,35 @@ Canonical entities are registered with stable IDs, ensuring the graph merges cle
 
 ---
 
-## 4. Reasoning Over Graph Traversals
+## 4. Reasoning Over Graph Traversals & Algorithmic Design
 
-When a new natural language input arrives, the reasoning assistant runs **100% locally and deterministically**:
+When a new natural language input arrives, the reasoning assistant executes a local, deterministic traversal pipeline:
 
-1. **Intent Detection**: The query is classified into categories (`compare`, `memory`, `benchmark`, `gap`, `survey`).
-2. **Concept Mapping**: The query terms are resolved to starting graph nodes using the local FAISS semantic index and string matches.
-3. **Graph Traversal (BFS)**: The engine traverses the NetworkX MultiDiGraph from the starting nodes, tracking active relationships up to 4 hops.
+1. **Intent Detection**: Classifies query intent (`compare`, `memory`, `benchmark`, `gap`, `survey`, `explain`) using keyword regex rules to set search priorities.
+2. **Concept Mapping (Semantic Node Lookup)**: Maps natural language terms to starting graph nodes using local FAISS index lookup and exact name matches.
+3. **Graph Traversal (BFS)**: Traverses the NetworkX MultiDiGraph up to a maximum depth of 4 hops, gathering evidence edges.
 4. **Evidence Harvesting**: Collects direct quotes, metrics, and gaps from traversed edges.
-5. **Prose Formatting**: If `use_llm_formatting: false` (default), a local Python formatter packages this path into standard markdown headers (`## Key Concepts`, `## Supporting Evidence`) immediately, requiring zero API tokens and zero networks calls.
+5. **Structured Answer Synthesis**: Injects resolved entity descriptions, formats comparative findings, lists citations, and suggests a reading path.
+
+### Algorithmic Complexity
+- **Semantic Node Lookup**: $O(\log n)$ using the FAISS vector index Flat IP binary search tree.
+- **Graph Traversal**: $O(V + E)$ where $V$ represents nodes and $E$ represents edges, using a classic Queue-based Breadth-First Search (BFS) bounded by max hops $d \le 4$.
+- **Entity Normalization (Pipeline)**: $O(\log n)$ per entity resolved during ingestion, using FAISS semantic index maps instead of pairwise $O(n^2)$ similarity matrices.
+- **Incremental Merge**: $O(1)$ amortized insertion time since it only updates/merges properties of the newly ingested paper node and its immediate neighbors without modifying independent subgraphs.
+
+### Confidence Propagation & Decay
+Confidence is propagated along traversal paths. Each edge in the ontology carries a base confidence score (default $0.85$). As the engine traverses further from the matched starting nodes, confidence decays per hop:
+$$\text{Path Confidence} = \text{Edge Confidence} \times (1 - \text{hop} \times \text{decay\_rate})$$
+To align with the query intent, the engine applies an **intent-specific boost** (multiplying the path confidence by $1.2$) for priority relationships (e.g., boosting `OUTPERFORMS` edges for comparison queries), capping the final confidence score at $1.0$.
+
+### Traversal Strategy: Why BFS?
+- **Prioritizes Local Context**: In academic literature, direct relationships (like builds-on or outperforms) are localized. BFS guarantees we evaluate nearest-neighbor connections first, capturing direct influences.
+- **Why not DFS?**: A Depth-First Search would plunge down arbitrary citation chains (following paper after paper) without checking other close, direct relationships of the starting concepts, leading to low-relevance reasoning paths.
+- **Why not A*?**: A* requires a target destination node. However, research queries are exploratory and open-ended (e.g., *"How is memory implemented?"* has no single target destination). BFS allows us to scan the neighborhood of memory concepts globally.
+
+### Storage & Serialization: Why Pickle?
+- **Deterministic Local Execution**: We used a NetworkX `MultiDiGraph` serialized via Python `pickle` (`knowledge/graph.pkl`) to enable fast local execution and unit-testing without requiring external server dependencies (like Neo4j or RDF Triplestores).
+- **Extensible Abstraction**: The code isolates NetworkX behind a clean `KnowledgeGraph` class interface. Swapping this out for Neo4j in production requires replacing only the storage backend implementation—the rest of the pipelines (normalization, reasoning, API) remain completely unchanged.
 
 ---
 

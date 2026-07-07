@@ -2,15 +2,13 @@
 
 <div align="center">
 
-**An explicit knowledge representation system for Agentic AI research.**
+  **An ontology-driven knowledge representation system for navigating Agentic AI research through explicit graph reasoning.**
 
-*Not a chatbot. Not a RAG system. Not a search engine.*
-
-[![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-18-blue?style=flat-square&logo=react)](https://react.dev)
-[![Claude](https://img.shields.io/badge/Claude-Sonnet%204.5-orange?style=flat-square)](https://anthropic.com)
-[![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
+  [![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python)](https://python.org)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
+  [![React](https://img.shields.io/badge/React-18-blue?style=flat-square&logo=react)](https://react.dev)
+  [![Claude](https://img.shields.io/badge/Claude-Sonnet%204.5-orange?style=flat-square)](https://anthropic.com)
+  [![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
 
 </div>
 
@@ -20,19 +18,11 @@
 
 The Research Knowledge Engine transforms a curated corpus of Agentic AI research papers into an **explicit, typed knowledge graph** that can be traversed, queried, and reasoned over.
 
-The system extracts structured entities and relationships from papers using Claude Sonnet 4.5, normalizes them into a canonical knowledge representation, and builds a typed graph that respects a domain-specific ontology.
+### Architecture Principle: Separation of Concerns
+1. **Schema-Constrained Information Extraction (LLM)**: Claude Sonnet 4.5 is utilized *strictly* for converting parsed text sections into structured Pydantic JSON schemas. It does not design the ontology or build relationships.
+2. **Local Engineering Pipeline (Deterministic)**: All core intelligence—including synonym normalization, entity resolution, ontology edge validation, path traversals (BFS), confidence propagation, and evidence synthesis—is implemented **100% locally and deterministically**.
 
-When you ask a research question, the engine traverses this graph following typed edges, collects evidence chains, and returns a structured answer with full provenance — not a hallucinated synthesis.
-
-## What it is NOT
-
-| This IS | This is NOT |
-|---------|-------------|
-| Explicit typed knowledge graph | RAG (retrieval-augmented generation) |
-| Deterministic graph traversal | A chatbot or generative AI |
-| Evidence-backed reasoning | A semantic search engine |
-| Ontology-validated relationships | GraphRAG / embedding-based reasoning |
-| Structured extraction from papers | A document summarizer |
+When you ask a research question, the local engine traverses the graph following typed edges, collects grounding evidence chains, and returns a structured answer with full provenance.
 
 ---
 
